@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dxa28mq6jco3o"]
+
+[ext_resource type="Script" uid="uid://b1oalqmtijb31" path="res://Inventory/InventorySlot/InventoryItem/InventoryItem.gd" id="1_rvvdc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_44aee"]
+
+[node name="InventoryItem" type="Control" unique_id=614899868 node_paths=PackedStringArray("sprite", "label")]
+z_index = 32
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rvvdc")
+sprite = NodePath("Sprite2D")
+label = NodePath("Label")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2003819369]
+position = Vector2(0, 1.99999)
+scale = Vector2(0.210938, 0.21875)
+
+[node name="Label" type="Label" parent="." unique_id=3612691]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 140.0
+offset_bottom = 35.0
+text = "Alpha"
+label_settings = SubResource("LabelSettings_44aee")

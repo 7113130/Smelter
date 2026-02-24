@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ccjidy4yyxijh"]
+
+[ext_resource type="Script" uid="uid://cjqtf88qjb0us" path="res://Inventory/InventorySlot/InventoryItem/Items/Item.gd" id="1_5bcun"]
+[ext_resource type="Texture2D" uid="uid://4chh5vsqrkut" path="res://Textures/Ingot/CopperOre.png" id="2_527qb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_j1fnr"]
+radius = 32.0
+
+[node name="CopperOre" type="Area2D" unique_id=1634064371 groups=["Items"]]
+script = ExtResource("1_5bcun")
+item_name = "CopperOre"
+icon = ExtResource("2_527qb")
+is_stackable = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1408898374 groups=["Items"]]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_527qb")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=701520339 groups=["Items"]]
+shape = SubResource("CircleShape2D_j1fnr")

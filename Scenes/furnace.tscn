@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://c7yd73m8fqd6u"]
+
+[ext_resource type="Script" uid="uid://cjsnghuc3i3ki" path="res://Scripts/Furnace.gd" id="1_71eup"]
+[ext_resource type="Texture2D" uid="uid://cpps3egpgmitp" path="res://Textures/blacksmith-smelter.png" id="1_aw3ub"]
+[ext_resource type="Script" uid="uid://cpx4t74l4c787" path="res://Scripts/FurnaceUI.gd" id="3_n6vqa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71eup"]
+atlas = ExtResource("1_aw3ub")
+region = Rect2(64, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6vqa"]
+atlas = ExtResource("1_aw3ub")
+region = Rect2(128, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y8rok"]
+atlas = ExtResource("1_aw3ub")
+region = Rect2(192, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q7se4"]
+atlas = ExtResource("1_aw3ub")
+region = Rect2(0, 0, 64, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q7se4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71eup")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6vqa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y8rok")
+}],
+"loop": true,
+"name": &"Lit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q7se4")
+}],
+"loop": false,
+"name": &"UnLit",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3jqrr"]
+size = Vector2(64, 32)
+
+[node name="Furnace" type="Area2D" unique_id=1333120684 groups=["Crafting"]]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_71eup")
+
+[node name="Fire" type="AnimatedSprite2D" parent="." unique_id=1648918670]
+light_mask = 4
+visibility_layer = 3
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_q7se4")
+animation = &"UnLit"
+autoplay = "UnLit"
+
+[node name="Activate" type="CollisionShape2D" parent="." unique_id=2097372028]
+light_mask = 4
+visibility_layer = 3
+position = Vector2(0, 144)
+shape = SubResource("RectangleShape2D_3jqrr")
+
+[node name="UI" type="Control" parent="." unique_id=886607064]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("3_n6vqa")
+
+[node name="Label" type="Label" parent="UI" unique_id=321497958]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "boop"
+
+[node name="BurnTime" type="Timer" parent="." unique_id=1528321961]
+wait_time = 3.0
+one_shot = true
+
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1103332010]
+position = Vector2(0, 128)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+[connection signal="timeout" from="BurnTime" to="." method="_on_burn_time_timeout"]
